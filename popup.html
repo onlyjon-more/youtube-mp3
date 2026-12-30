@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>YouTube downloader</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <header>
+    <h1 id="app-name">YouTube</h1>
+    <a href="options.html" target="_blank" class="link" id="settings-link">Settings</a>
+  </header>
+
+  <form id="source" class="row">
+    <input id="url" type="url" placeholder="Paste a YouTube link" aria-label="YouTube link" autocomplete="off">
+    <button type="submit">Load</button>
+  </form>
+
+  <section id="video" class="card">
+    <p class="muted" id="video-status">Reading this tab…</p>
+  </section>
+
+  <section id="choices" class="card" hidden>
+    <div class="fields" id="fields"></div>
+    <p class="plan muted" id="plan"></p>
+    <button class="primary wide" id="download">Download</button>
+  </section>
+
+  <section id="queue-section" hidden>
+    <div class="queue-head">
+      <h2>Downloads</h2>
+      <button id="clear" class="link">Clear finished</button>
+    </div>
+    <ul id="queue"></ul>
+  </section>
+
+  <template id="job-tpl">
+    <li class="job">
+      <div class="job-row"><span class="job-title"></span><button class="link job-btn"></button></div>
+      <div class="bar"><span></span></div>
+      <div class="job-status"></div>
+    </li>
+  </template>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
